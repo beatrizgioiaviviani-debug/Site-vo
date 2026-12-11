@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Fornecedor de Bracciola para Restaurantes e Buffets | Casa Bracciola</title>
-<meta name="description" content="Fornecedor de bracciola para restaurantes, buffets, hotéis, rotisserias e cozinhas profissionais. Bracciola montada e padronizada, pronta para finalizar no molho. Agende uma degustação.">
-<meta property="og:title" content="Fornecedor de Bracciola para Restaurantes e Buffets | Casa Bracciola">
-<meta property="og:description" content="Fornecedor de bracciola para restaurantes, buffets, hotéis, rotisserias e cozinhas profissionais. Bracciola montada e padronizada, pronta para finalizar no molho. Agende uma degustação.">
+<title>Bracciola Ecológica sem Palito e sem Barbante para Restaurantes | Casa Bracciola</title>
+<meta name="description" content="Bracciola ecológica sem palito e sem barbante, feita com técnica exclusiva do cozinheiro Aiglon Viviani. Fornecimento para restaurantes, buffets, hotéis e cozinhas profissionais. Agende uma degustação.">
+<meta property="og:title" content="Bracciola Ecológica sem Palito e sem Barbante para Restaurantes | Casa Bracciola">
+<meta property="og:description" content="Bracciola ecológica sem palito e sem barbante, feita com técnica exclusiva do cozinheiro Aiglon Viviani. Fornecimento para restaurantes, buffets, hotéis e cozinhas profissionais. Agende uma degustação.">
 <meta property="og:type" content="website">
 
 <!-- Fotos do Pexels, de uso comercial livre. Trocar por fotos reais do produto quando existirem. -->
@@ -1177,7 +1177,8 @@ section { padding: 96px 0; position: relative; }
   font-weight: 900;
 }
 .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
-.nav-links a { text-decoration: none; color: #e8cfc4; font-size: 0.93rem; font-weight: 500; transition: color .2s; }
+.nav-links a { text-decoration: none; color: #e8cfc4; font-size: 0.93rem; font-weight: 500; transition: color .2s; white-space: nowrap; }
+@media (max-width: 1100px) { .nav-links { gap: 16px; } .header-cta { white-space: nowrap; } }
 .nav-links a:hover { color: #ffb08a; }
 .header-cta { padding: 10px 18px; font-size: 0.9rem; border-radius: 10px; }
 .menu-toggle {
@@ -1466,7 +1467,7 @@ section { padding: 96px 0; position: relative; }
 /* Beneficios Comerciais */
 .benefits-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 22px;
   margin-top: 40px;
 }
@@ -1772,6 +1773,7 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
     </a>
     <nav aria-label="Menu principal">
       <ul class="nav-links" id="navLinks">
+        <li><a href="#diferenciais">Diferenciais</a></li>
         <li><a href="#problemas">O problema</a></li>
         <li><a href="#produto">Produto</a></li>
         <li><a href="#como-funciona">Como funciona</a></li>
@@ -1790,9 +1792,9 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
 <section class="hero sec-dark" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow-pill">Mais praticidade para a sua cozinha, sem abrir mão do sabor.</span>
-      <h1 id="hero-title">Sua cozinha mais eficiente. Sua bracciola com padrão em cada prato.</h1>
-      <p class="hero-sub">Receba bracciolas já montadas, padronizadas e prontas para finalizar no molho. Reduza o tempo de pré-preparo, simplifique a rotina da sua equipe e mantenha a qualidade do prato que seus clientes conhecem.</p>
+      <span class="eyebrow-pill">Bracciola Ecológica · Técnica exclusiva</span>
+      <h1 id="hero-title">Bracciola sem palito e sem barbante. Pronta para o molho da sua casa.</h1>
+      <p class="hero-sub">Com a técnica exclusiva do cozinheiro Aiglon Viviani, cada bracciola é montada e fechada sem palito e sem barbante. Nada para retirar antes de servir, nenhum risco no prato do cliente e nenhum descartável na montagem. Você recebe pronta e finaliza no molho da casa.</p>
       <div class="hero-actions">
         <a class="btn-grad" href="#" data-wa-default>AGENDAR MINHA DEGUSTAÇÃO</a>
         <a class="btn-ghost" href="#produto">CONHEÇA NOSSO PRODUTO</a>
@@ -1801,9 +1803,42 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
     <div class="hero-media">
       <img src="https://generated-images.adapta.one/beatrizgioiaviviani%40gmail.com/01a227ac-82b4-7783-ad7b-6c22afad338b/2026-11-30T10-49-40-047Z_Original_user_intent_Tool_generated_image_directi.png" alt="Bracciola ao molho de tomate com abobrinha e manjericão" width="600" height="540" style="object-fit:cover;object-position:center;" onerror="this.onerror=null;this.classList.add('img-fallback');this.removeAttribute('src');this.alt='';">
       <div class="hero-badge">
-        <strong>Padronização profissional</strong>
-        Bracciola montada e pronta para o molho da sua casa.
+        <strong>Sem palito · Sem barbante</strong>
+        Técnica exclusiva, com 60 anos de experiência na cozinha.
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 1B, DIFERENCIAIS -->
+<section class="sec-dark" id="diferenciais" aria-labelledby="diferenciais-title" style="border-top:1px solid var(--line-dark);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-pill">O QUE SÓ A CASA BRACCIOLA TEM</span>
+      <h2 id="diferenciais-title">A bracciola que se mantém fechada sem palito e sem barbante.</h2>
+      <p class="muted-txt">Uma técnica exclusiva, desenvolvida ao longo de 60 anos de cozinha pelo cozinheiro Aiglon Viviani.</p>
+    </div>
+    <div class="pain-grid">
+      <article class="card-dark reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg></div>
+        <h3>Sem palito</h3>
+        <p>Nenhum palito para retirar antes de servir e nenhum risco de o cliente encontrar um no prato.</p>
+      </article>
+      <article class="card-dark reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 12c2-4 4-4 6 0s4 4 6 0"/><path d="M4.9 4.9l14.2 14.2"/></svg></div>
+        <h3>Sem barbante</h3>
+        <p>Nada de cortar e puxar fio na hora de porcionar. A peça vai direto do molho para o prato.</p>
+      </article>
+      <article class="card-dark reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 17-9 17z"/><path d="M4 21c3-6 7-9 11-11"/></svg></div>
+        <h3>Bracciola ecológica</h3>
+        <p>Sem palito e sem barbante, a montagem não usa material descartável que depois vira lixo na sua cozinha.</p>
+      </article>
+      <article class="card-dark reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></div>
+        <h3>Técnica exclusiva</h3>
+        <p>Um jeito próprio de montar e fechar a bracciola, criado pelo cozinheiro Aiglon Viviani e que você só encontra aqui.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -1839,7 +1874,7 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
       </article>
     </div>
     <div class="notice reveal" style="margin-top:40px;text-align:center;background:#fff;border:1.5px solid rgba(214,50,42,0.3);padding:22px;border-radius:14px;font-size:1.05rem;color:var(--cream-ink);">
-      A Casa Bracciola foi pensada para ajudar sua operação a simplificar o pré-preparo, com um produto padronizado e pronto para a etapa de finalização.
+      A Casa Bracciola simplifica o pré-preparo da sua operação com uma bracciola padronizada, <strong>sem palito e sem barbante</strong>, pronta para a etapa de finalização.
     </div>
   </div>
 </section>
@@ -1860,20 +1895,22 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
     </div>
     <div class="reveal">
       <span class="eyebrow-pill">PRODUTO</span>
-      <h2 id="produto-title" style="font-size:clamp(1.9rem,4vw,2.6rem);margin-top:14px;color:var(--cream-ink);">Bracciola preparada para a rotina profissional da sua cozinha.</h2>
+      <h2 id="produto-title" style="font-size:clamp(1.9rem,4vw,2.6rem);margin-top:14px;color:var(--cream-ink);">Bracciola ecológica, sem palito e sem barbante, para a rotina profissional da sua cozinha.</h2>
       <p class="muted-txt" style="margin-top:12px;font-size:1.1rem;font-weight:600;color:var(--cream-ink);">Qualidade, padronização e praticidade em um produto desenvolvido para atender operações gastronômicas.</p>
-      <p class="muted-txt" style="margin-top:12px;">A Casa Bracciola fornece bracciolas montadas, com composição e padrão definidos, para que seu restaurante tenha mais praticidade no pré-preparo e autonomia na finalização do prato.</p>
+      <p class="muted-txt" style="margin-top:12px;">A Casa Bracciola fornece bracciolas montadas com a técnica exclusiva do cozinheiro Aiglon Viviani: as peças ficam fechadas sem palito e sem barbante, com composição e padrão definidos. Seu restaurante ganha praticidade no pré-preparo e autonomia na finalização do prato.</p>
       <ul class="spec-list">
         <li><span class="spec-bullet" aria-hidden="true"></span> Corte selecionado</li>
         <li><span class="spec-bullet" aria-hidden="true"></span> Recheio padronizado</li>
-        <li><span class="spec-bullet" aria-hidden="true"></span> Sem palitos ou prendedores: as peças são montadas e fechadas sem espeto, sem risco de palito no prato do cliente</li>
+        <li><span class="spec-bullet" aria-hidden="true"></span> <strong>Sem palito e sem barbante:</strong> as peças são fechadas sem espeto, fio ou prendedor, sem risco de nada indesejado no prato do cliente</li>
+        <li><span class="spec-bullet" aria-hidden="true"></span> <strong>Técnica exclusiva</strong> do cozinheiro Aiglon Viviani, com 60 anos de experiência</li>
+        <li><span class="spec-bullet" aria-hidden="true"></span> <strong>Ecológica:</strong> montagem sem material descartável</li>
         <li><span class="spec-bullet" aria-hidden="true"></span> Padronização de tamanho e peso, conforme especificações acordadas</li>
         <li><span class="spec-bullet" aria-hidden="true"></span> Opções de conservação e fornecimento, conforme disponibilidade</li>
         <li><span class="spec-bullet" aria-hidden="true"></span> Orientações para conservação e preparo</li>
       </ul>
       <div class="product-callout">
         Você recebe a bracciola montada. Sua equipe finaliza no molho da casa e serve conforme o padrão do restaurante.
-        <br><br>Todas as peças são sem palito, o que evita surpresa no prato e facilita o porcionamento na cozinha.
+        <br><br>Todas as peças são sem palito e sem barbante: nada para retirar antes de servir, nenhuma surpresa no prato e porcionamento mais rápido na cozinha.
       </div>
       <div style="margin-top:26px;">
         <a class="btn-grad" href="#" data-wa-default>AGENDAR MINHA DEGUSTAÇÃO</a>
@@ -1966,6 +2003,22 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
     <div class="benefits-grid reveal">
       <div class="benefit-item">
         <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>
+        </div>
+        <div>
+          <h3>Sem palito e sem barbante para retirar</h3>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 17-9 17z"/><path d="M4 21c3-6 7-9 11-11"/></svg>
+        </div>
+        <div>
+          <h3>Menos descartáveis na operação</h3>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
         <div>
@@ -2041,12 +2094,34 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false" aria-controls="faq-sp" id="faq-bsp">
-          <span>As bracciolas vêm presas com palito?</span>
+          <span>As bracciolas vêm presas com palito ou barbante?</span>
           <span class="faq-q-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-a" id="faq-sp" role="region" aria-labelledby="faq-bsp">
           <div class="faq-a-inner">
-            Não. Nossas bracciolas são montadas e fechadas sem palito e sem prendedor. Isso elimina o risco de o cliente encontrar um palito no prato e facilita o porcionamento e a montagem do prato pela sua equipe.
+            Não. Com a nossa técnica exclusiva, as bracciolas são montadas e fechadas sem palito, sem barbante e sem prendedor. Isso elimina o risco de o cliente encontrar um palito ou fio no prato e facilita o porcionamento e a montagem do prato pela sua equipe.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-eco" id="faq-beco">
+          <span>Por que a bracciola é ecológica?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-eco" role="region" aria-labelledby="faq-beco">
+          <div class="faq-a-inner">
+            Porque a montagem dispensa palito e barbante. Sem esses materiais descartáveis, a produção gera menos resíduo, e a sua cozinha também não precisa descartar nada antes de servir.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-tec" id="faq-btec">
+          <span>Como a bracciola fica fechada sem palito nem barbante?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-tec" role="region" aria-labelledby="faq-btec">
+          <div class="faq-a-inner">
+            É a técnica exclusiva desenvolvida pelo cozinheiro Aiglon Viviani ao longo de 60 anos de cozinha. As peças são montadas para se manterem fechadas durante o preparo no molho. Na degustação, sua equipe pode ver o resultado de perto.
           </div>
         </div>
       </div>
@@ -2157,8 +2232,8 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
 <section class="cta-final-sec" aria-labelledby="cta-final-title">
 
   <div class="wrap cta-final-content reveal">
-    <h2 id="cta-final-title">Experimente a praticidade que sua cozinha pode ter.</h2>
-    <p>Conheça a Casa Bracciola, experimente nosso produto e descubra como simplificar o pré-preparo da sua operação gastronômica.</p>
+    <h2 id="cta-final-title">Experimente a bracciola sem palito e sem barbante.</h2>
+    <p>Conheça a técnica exclusiva da Casa Bracciola, prove a bracciola ecológica na sua cozinha e descubra como simplificar o pré-preparo da sua operação.</p>
     <div style="margin-top:32px;">
       <a class="btn-grad" href="#" data-wa-default style="padding:18px 36px;font-size:1.1rem;">AGENDAR MINHA DEGUSTAÇÃO</a>
     </div>
@@ -2276,7 +2351,8 @@ const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de 
       <div>
         <h4>Operação</h4>
         <ul>
-          <li>Bracciola pronta para o molho</li>
+          <li>Bracciola sem palito e sem barbante</li>
+          <li>Técnica exclusiva e ecológica</li>
           <li>Degustação técnica na sua cozinha</li>
           <li>Pedido piloto e fornecimento regular</li>
           <li>Atendimento B2B exclusivo</li>
