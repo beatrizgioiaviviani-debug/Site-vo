@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bracciola</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+    }
+
+    .produto-foto {
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* Mostrado quando a imagem não carrega */
+    .img-fallback {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="produto-foto">
+    <img src="foto2.jpeg"
+         alt="Bracciola embalada a vácuo no molho, pronta para estoque"
+         class="produto-img"
+         loading="lazy"
+         style="width:100%; height:100%; object-fit:cover; object-position:center;"
+         onerror="this.classList.add('img-fallback')">
+  </div>
+
+</body>
+</html>
