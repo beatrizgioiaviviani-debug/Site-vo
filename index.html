@@ -1,39 +1,2464 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bracciola</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fornecedor de Bracciola para Restaurantes e Buffets | Casa Bracciola</title>
+<meta name="description" content="Fornecedor de bracciola para restaurantes, buffets, hotéis, rotisserias e cozinhas profissionais. Bracciola montada e padronizada, pronta para finalizar no molho. Agende uma degustação.">
+<meta property="og:title" content="Fornecedor de Bracciola para Restaurantes e Buffets | Casa Bracciola">
+<meta property="og:description" content="Fornecedor de bracciola para restaurantes, buffets, hotéis, rotisserias e cozinhas profissionais. Bracciola montada e padronizada, pronta para finalizar no molho. Agende uma degustação.">
+<meta property="og:type" content="website">
+
+<!-- Fotos do Pexels, de uso comercial livre. Trocar por fotos reais do produto quando existirem. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
     }
 
-    .produto-foto {
-      width: 100%;
-      max-width: 600px;
-      aspect-ratio: 4 / 3;
-      margin: 0 auto;
-      overflow: hidden;
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
     }
 
-    /* Mostrado quando a imagem não carrega */
-    .img-fallback {
-      background: #eee;
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
     }
-  </style>
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root {
+  --accent: #d6322a;
+  --accent-text: #ff8a5b;
+  --accent-contrast: #ffffff;
+  --brand-grad: linear-gradient(135deg, #c72922 0%, #ea581c 100%);
+  --brand-grad-hover: linear-gradient(135deg, #b8221b 0%, #d84e14 100%);
+  --wine: #160809;
+  --wine-2: #210d10;
+  --wine-card: #281114;
+  --cream: #faf4ed;
+  --cream-card: #ffffff;
+  --cream-ink: #271410;
+  --cream-muted: #5e463d;
+  --line-dark: rgba(255, 220, 200, 0.14);
+  --line-light: rgba(42, 21, 16, 0.12);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--wine);
+  color: #f8ece4;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .brand-name {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0;
+}
+p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible {
+  outline: 3px solid #ffb37a;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+section { padding: 96px 0; position: relative; }
+.sec-dark { background: var(--wine); color: #f8ece4; }
+.sec-cream { background: var(--cream); color: var(--cream-ink); }
+.sec-cream .muted-txt { color: var(--cream-muted); }
+.muted-txt { color: #c9aca2; }
+.eyebrow-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(214, 50, 42, 0.16);
+  color: #ffb08a;
+  border: 1px solid rgba(242, 101, 43, 0.4);
+}
+.sec-cream .eyebrow-pill { color: #b3261e; background: rgba(214, 50, 42, 0.08); }
+.section-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+.section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-top: 14px; }
+.section-head p { margin-top: 14px; font-size: 1.05rem; }
+.btn-grad {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--brand-grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -10px rgba(214, 50, 42, 0.7);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-grad:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 14px 34px -10px rgba(214, 50, 42, 0.8); }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 220, 200, 0.45);
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+.btn-ghost:hover { border-color: #ffb08a; background: rgba(255, 176, 138, 0.08); }
+.btn-wa {
+  background: #d6322a;
+}
+.sec-cream .btn-ghost { color: var(--cream-ink); border-color: rgba(42, 21, 16, 0.35); }
+.sec-cream .btn-ghost:hover { border-color: #d6322a; background: rgba(214, 50, 42, 0.06); }
+
+/* Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(26, 10, 11, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-dark);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: #fff;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--brand-grad);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 900;
+}
+.nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { text-decoration: none; color: #e8cfc4; font-size: 0.93rem; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: #ffb08a; }
+.header-cta { padding: 10px 18px; font-size: 0.9rem; border-radius: 10px; }
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line-dark);
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+@media (max-width: 920px) {
+  .nav-links, .header-cta { display: none; }
+  .menu-toggle { display: inline-block; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--wine-2);
+    padding: 20px 24px;
+    gap: 16px;
+    border-bottom: 1px solid var(--line-dark);
+  }
+}
+
+/* Hero */
+.hero { padding: 150px 0 110px; background: var(--wine); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; margin-top: 18px; }
+.hero h1 .grad-text {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #ff8a5b;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub { font-size: 1.12rem; color: #d8bcb1; margin-top: 22px; max-width: 560px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+.hero-notes { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 30px; font-size: 0.9rem; color: #bfa196; }
+.hero-notes span::before { content: "\2713  "; color: #ff8a5b; font-weight: 700; }
+.hero-media { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-dark); box-shadow: 0 30px 70px -20px rgba(0,0,0,.7); }
+.hero-media img { width: 100%; height: 540px; object-fit: cover; object-position: center; }
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 8, 9, 0.25) 0%, rgba(74, 14, 20, 0.7) 100%);
+  pointer-events: none;
+}
+.hero-media { position: relative; }
+.hero-badge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  background: rgba(26, 10, 11, 0.9);
+  border: 1px solid rgba(242, 101, 43, 0.5);
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  color: #f8ece4;
+  max-width: 78%;
+}
+.hero-badge strong { color: #ffb08a; display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
+.fallback-grad {
+  background: linear-gradient(135deg, #d6322a 0%, #f2652b 100%) !important;
+  min-height: 300px;
+}
+.img-fallback {
+  background: linear-gradient(135deg, #d6322a 0%, #f2652b 100%) !important;
+  min-height: 200px;
+}
+
+/* Dores */
+.pain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card-dark {
+  background: var(--wine-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 14px 30px -18px rgba(0,0,0,.6);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.card-dark:hover { transform: translateY(-4px); border-color: rgba(242,101,43,.5); }
+.icon-tile {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: rgba(242, 101, 43, 0.14);
+  color: #ff8a5b;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border: 1px solid rgba(242,101,43,.35);
+}
+.icon-tile svg { width: 22px; height: 22px; }
+.card-dark h3 { font-size: 1.08rem; margin-bottom: 10px; }
+.card-dark p { color: #c9aca2; font-size: 0.95rem; }
+.pain-foot { text-align: center; margin-top: 44px; font-size: 1.05rem; color: #e8cfc4; }
+.pain-foot strong { color: #ffb08a; }
+
+/* Produto */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.product-media { border-radius: 22px; overflow: hidden; border: 1px solid var(--line-light); box-shadow: 0 24px 50px -24px rgba(42,21,16,.45); }
+.product-media img { width: 100%; height: 480px; object-fit: cover; }
+.spec-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+.spec-list li { display: flex; gap: 14px; align-items: flex-start; font-size: 1rem; }
+.spec-list .dot {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--brand-grad);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.spec-list small { display: block; color: var(--cream-muted); font-size: 0.88rem; }
+.notice {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(214,50,42,.35);
+  background: rgba(214,50,42,.06);
+  font-size: 0.95rem;
+  color: var(--cream-ink);
+}
+.notice strong { color: #b3261e; }
+.ficha-card {
+  margin-top: 26px;
+  background: #fff;
+  border: 1px solid var(--line-light);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 10px 26px -18px rgba(42,21,16,.4);
+}
+.ficha-card h3 { font-size: 1rem; margin-bottom: 12px; color: var(--cream-ink); }
+.ficha-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.ficha-table td { padding: 9px 4px; border-bottom: 1px dashed var(--line-light); color: var(--cream-ink); vertical-align: top; }
+.ficha-table td:first-child { font-weight: 600; width: 38%; color: var(--cream-muted); }
+.ficha-table tr:last-child td { border-bottom: 0; }
+.ficha-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.btn-sm-cream {
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(42,21,16,.3);
+  background: #fff;
+  color: var(--cream-ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.btn-sm-cream:hover { border-color: #d6322a; color: #b3261e; }
+
+/* Como funciona */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; position: relative; width: 100%; }
+.step {
+  background: var(--wine-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 18px;
+  padding: 28px 24px;
+  position: relative;
+}
+.step-num {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--brand-grad);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 22px -10px rgba(214,50,42,.8);
+}
+.step h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.step p { color: #c9aca2; font-size: 0.94rem; }
+.step-tag { margin-top: 16px; font-size: 0.78rem; font-weight: 700; color: #ffb08a; text-transform: uppercase; letter-spacing: .08em; }
+.how-cta {
+  margin-top: 56px;
+  background: var(--wine-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 22px;
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.how-cta p { font-size: 1.05rem; color: #e8cfc4; font-weight: 600; }
+
+/* Produto - Composicao visual */
+.prod-media-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.prod-img-box {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line-light);
+  box-shadow: 0 18px 36px -18px rgba(42,21,16,0.35);
+  background: #ede2d5;
+}
+.prod-img-box img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+.prod-img-main img {
+  height: 560px;
+}
+.product-callout {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 2px solid #d6322a;
+  background: rgba(214, 50, 42, 0.06);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--cream-ink);
+  line-height: 1.5;
+}
+.spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 12px;
+}
+.spec-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream-ink);
+}
+.spec-bullet {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f2652b;
+  flex: 0 0 12px;
+  box-shadow: 0 0 0 3px rgba(242, 101, 43, 0.25);
+}
+
+/* Para quem fornecemos */
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.client-card {
+  background: var(--wine-card);
+  border: 1px solid var(--line-dark);
+  border-radius: 18px;
+  padding: 26px 24px;
+  transition: transform .25s ease, border-color .25s ease;
+  box-shadow: 0 14px 28px -18px rgba(0,0,0,0.6);
+}
+.client-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242,101,43,0.5);
+}
+.client-card h3 {
+  font-size: 1.15rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.client-card p {
+  color: #c9aca2;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Beneficios Comerciais */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 40px;
+}
+.benefit-item {
+  background: #fff;
+  border: 1px solid var(--line-light);
+  border-radius: 16px;
+  padding: 26px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 12px 26px -18px rgba(42,21,16,0.3);
+  transition: transform .25s ease;
+}
+.benefit-item:hover {
+  transform: translateY(-3px);
+}
+.benefit-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(214, 50, 42, 0.08);
+  border: 1.5px solid rgba(214, 50, 42, 0.3);
+  color: #c72922;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+}
+.benefit-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.benefit-item h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--cream-ink);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Accordion Dúvidas */
+.faq-wrap { max-width: 860px; margin: 0 auto; }
+.faq-item {
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  background: var(--wine-card);
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.faq-item:hover {
+  border-color: rgba(242, 101, 43, 0.4);
+}
+.faq-q {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.03rem;
+  text-align: left;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+}
+.faq-q:hover { color: #ffb08a; }
+.faq-q-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(242, 101, 43, 0.15);
+  color: #ff8a5b;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  line-height: 1;
+  flex: 0 0 28px;
+  transition: transform .25s ease;
+}
+.faq-q[aria-expanded="true"] .faq-q-icon {
+  transform: rotate(45deg);
+}
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease;
+}
+.faq-a-inner {
+  padding: 0 24px 22px;
+  color: #d8bcb1;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Faixa CTA Final */
+.cta-final-sec {
+  position: relative;
+  padding: 120px 0;
+  background: linear-gradient(135deg, #4a0e14 0%, #8a1c17 50%, #c2411c 100%);
+  overflow: hidden;
+}
+.cta-final-sec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 8px 8px;
+  pointer-events: none;
+}
+.cta-final-overlay { display: none; }
+.cta-final-content {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+.cta-final-content h2 {
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  color: #fff;
+}
+.cta-final-content p {
+  font-size: 1.15rem;
+  color: #f1dad0;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+.cta-final-sub {
+  font-size: 0.98rem !important;
+  color: #d1aba0 !important;
+  margin-top: 16px !important;
+}
+
+/* Secao Formulario de Contato */
+.contact-section {
+  padding: 96px 0;
+  background: var(--wine);
+}
+.contact-grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; }
+.form-card {
+  background: var(--wine-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 30px 60px -28px rgba(0,0,0,.7);
+}
+.form-card h2 { font-size: 1.7rem; }
+.form-card > p { margin-top: 8px; color: #c9aca2; font-size: 0.97rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 0.9rem; font-weight: 600; color: #f3dfd6; }
+.field .helper { font-size: 0.8rem; color: #a88a80; }
+.field input, .field select, .field textarea {
+  background: #1a0a0b;
+  border: 1.5px solid rgba(255,220,200,.22);
+  border-radius: 11px;
+  padding: 13px 14px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.97rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input::placeholder, .field textarea::placeholder { color: #8e7068; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: #ff8a5b;
+  box-shadow: 0 0 0 4px rgba(242,101,43,.2);
+}
+.field select option { background: #1a0a0b; color: #fff; }
+.field textarea { resize: vertical; min-height: 110px; }
+.field .error-msg { display: none; font-size: 0.82rem; color: #ff9b8f; font-weight: 600; }
+.field.has-error .error-msg { display: block; }
+.field.has-error input, .field.has-error select, .field.has-error textarea { border-color: #ff7a6b; }
+.form-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.form-actions .btn-grad { border: 0; }
+.form-note { font-size: 0.82rem; color: #a88a80; margin-top: 14px; }
+.form-success {
+  display: none;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(214,50,42,.12);
+  border: 1px solid rgba(242,101,43,.45);
+  color: #ffe2d6;
+  font-size: 0.97rem;
+}
+.form-success.show { display: block; }
+.side-card {
+  background: rgba(26,10,11,.82);
+  border: 1px solid var(--line-dark);
+  border-radius: 20px;
+  padding: 34px 30px;
+  backdrop-filter: blur(6px);
+}
+.side-card h3 { font-size: 1.35rem; }
+.side-card > p { margin-top: 10px; color: #d8bcb1; font-size: 0.98rem; }
+.side-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 16px; }
+.side-list li { display: flex; gap: 14px; align-items: flex-start; }
+.side-list .icon-tile { margin: 0; width: 42px; height: 42px; flex: 0 0 42px; }
+.side-list small { display: block; color: #a88a80; font-size: 0.82rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.side-list span.val { color: #fff; font-weight: 600; }
+.side-cta { margin-top: 28px; text-align: center; }
+.side-cta .btn-grad { width: 100%; padding: 18px; font-size: 1.05rem; }
+.side-cta p { margin-top: 14px; font-size: 0.9rem; color: #d8bcb1; }
+
+/* Divisória */
+.grad-divider { height: 6px; background: var(--brand-grad); }
+
+/* Footer */
+.site-footer { background: #120607; padding: 72px 0 0; border-top: 1px solid var(--line-dark); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; }
+.footer-grid h4 { font-family: 'Montserrat', sans-serif; font-size: 0.92rem; text-transform: uppercase; letter-spacing: .08em; color: #ffb08a; margin-bottom: 16px; }
+.footer-grid p, .footer-grid li, .footer-grid a { color: #c9aca2; font-size: 0.93rem; text-decoration: none; }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.footer-grid a:hover { color: #ffb08a; }
+.footer-bottom { border-top: 1px solid var(--line-dark); padding: 22px 0; font-size: 0.85rem; color: #a88a80; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+/* WhatsApp flutuante visivel em todas as telas */
+.wa-float {
+  display: inline-flex;
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 70;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--brand-grad);
+  color: #fff;
+  box-shadow: 0 14px 30px -8px rgba(214,50,42,0.9);
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.wa-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 18px 36px -8px rgba(214,50,42,1);
+}
+.wa-float svg { width: 28px; height: 28px; }
+
+/* Animacoes */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Responsivo */
+@media (max-width: 1020px) {
+  .pain-grid, .steps, .clients-grid, .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  section { padding: 72px 0; }
+  .hero { padding: 120px 0 80px; }
+  .hero-grid, .split, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-media img { height: 380px; }
+  .prod-img-main img { height: 300px; }
+
+  .pain-grid, .steps, .clients-grid, .benefits-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-card { padding: 26px 20px; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 18px; }
+  .hero-actions .btn-grad, .hero-actions .btn-ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .how-cta { padding: 22px; }
+}
+</style>
 </head>
 <body>
 
-  <div class="produto-foto">
-    <img src="foto2.jpeg"
-         alt="Bracciola embalada a vácuo no molho, pronta para estoque"
-         class="produto-img"
-         loading="lazy"
-         style="width:100%; height:100%; object-fit:cover; object-position:center;"
-         onerror="this.classList.add('img-fallback')">
-  </div>
+<!-- CONFIGURAÇÃO: trocar marca, WhatsApp com DDI e DDD, e-mail, cidade e mensagem padrão neste bloco -->
+<script>
+/* ==========================================================
+   CONFIGURAÇÃO CENTRAL (JavaScript comentado)
+   MARCA: nome oficial da empresa
+   WHATSAPP_NUMERO: número completo com DDI e DDD (somente dígitos)
+   EMAIL: e-mail oficial de contato comercial
+   CIDADE: área geográfica de atendimento
+   MENSAGEM_PADRAO: mensagem padrão para agendamento de degustação
+   ========================================================== */
+const MARCA = "Casa Bracciola";
+const WHATSAPP_NUMERO = "5511989492577";
+const EMAIL = "aiglonviviani@gmail.com";
+const CIDADE = "São Paulo e região";
+const MENSAGEM_PADRAO = "Olá! Conheci a Casa Bracciola pelo site e gostaria de saber mais sobre o produto e agendar uma degustação para o meu estabelecimento.";
+</script>
 
+<!-- HEADER -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="Página inicial da Casa Bracciola">
+      <span class="logo-mark" aria-hidden="true">CB</span>
+      <span class="brand-name" id="brandName">Casa Bracciola</span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#problemas">O problema</a></li>
+        <li><a href="#produto">Produto</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#para-quem">Para quem</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <div class="row gap-2" style="display:flex;align-items:center;gap:10px;">
+      <a class="btn-grad header-cta" href="#" data-wa-default>AGENDAR MINHA DEGUSTAÇÃO</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu de navegação">Menu</button>
+    </div>
+  </div>
+</header>
+
+<!-- SEÇÃO 1, HERO -->
+<section class="hero sec-dark" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow-pill">Mais praticidade para a sua cozinha, sem abrir mão do sabor.</span>
+      <h1 id="hero-title">Sua cozinha mais eficiente. Sua bracciola com padrão em cada prato.</h1>
+      <p class="hero-sub">Receba bracciolas já montadas, padronizadas e prontas para finalizar no molho. Reduza o tempo de pré-preparo, simplifique a rotina da sua equipe e mantenha a qualidade do prato que seus clientes conhecem.</p>
+      <div class="hero-actions">
+        <a class="btn-grad" href="#" data-wa-default>AGENDAR MINHA DEGUSTAÇÃO</a>
+        <a class="btn-ghost" href="#produto">CONHEÇA NOSSO PRODUTO</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://generated-images.adapta.one/beatrizgioiaviviani%40gmail.com/01a227ac-82b4-7783-ad7b-6c22afad338b/2026-11-30T10-49-40-047Z_Original_user_intent_Tool_generated_image_directi.png" alt="Bracciola ao molho de tomate com abobrinha e manjericão" width="600" height="540" style="object-fit:cover;object-position:center;" onerror="this.onerror=null;this.classList.add('img-fallback');this.removeAttribute('src');this.alt='';">
+      <div class="hero-badge">
+        <strong>Padronização profissional</strong>
+        Bracciola montada e pronta para o molho da sua casa.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 2, PROBLEMAS -->
+<section class="sec-cream" id="problemas" aria-labelledby="problemas-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-pill">O QUE MUDA NA SUA OPERAÇÃO</span>
+      <h2 id="problemas-title">Sua cozinha não precisa gastar horas com um preparo que pode ser simplificado.</h2>
+      <p class="muted-txt">Manter uma operação gastronômica eficiente exige organização, equipe produtiva, controle de custos e consistência nos pratos. O preparo manual da bracciola pode consumir tempo, mão de obra e dificultar a padronização.</p>
+    </div>
+    <div class="pain-grid">
+      <article class="card-dark reveal" style="background:#fff;border-color:var(--line-light);box-shadow:0 14px 30px -20px rgba(42,21,16,0.35);">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3 style="color:var(--cream-ink);">Tempo excessivo no pré-preparo</h3>
+        <p style="color:var(--cream-muted);">Montar, rechear, enrolar e preparar cada peça exige tempo da equipe. Com a bracciola já montada, sua cozinha pode direcionar mais atenção ao serviço, aos acompanhamentos e à finalização.</p>
+      </article>
+      <article class="card-dark reveal" style="background:#fff;border-color:var(--line-light);box-shadow:0 14px 30px -20px rgba(42,21,16,0.35);">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="17" r="1.5"/></svg></div>
+        <h3 style="color:var(--cream-ink);">Dificuldade em manter o padrão</h3>
+        <p style="color:var(--cream-muted);">Quando cada profissional prepara de uma maneira, o tamanho, o recheio e o resultado podem variar. A padronização ajuda a manter maior consistência na produção e na apresentação.</p>
+      </article>
+      <article class="card-dark reveal" style="background:#fff;border-color:var(--line-light);box-shadow:0 14px 30px -20px rgba(42,21,16,0.35);">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3 style="color:var(--cream-ink);">Desperdício e dificuldade de planejamento</h3>
+        <p style="color:var(--cream-muted);">Uma produção difícil de dimensionar pode gerar excesso, falta de produto ou compras desorganizadas. Um fornecimento planejado auxilia no controle do estoque e na organização da operação.</p>
+      </article>
+      <article class="card-dark reveal" style="background:#fff;border-color:var(--line-light);box-shadow:0 14px 30px -20px rgba(42,21,16,0.35);">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3 style="color:var(--cream-ink);">Equipe sobrecarregada</h3>
+        <p style="color:var(--cream-muted);">Em uma cozinha movimentada, cada etapa importa. Retirar parte do trabalho de montagem pode ajudar a equipe a se concentrar nas tarefas que mais impactam o atendimento.</p>
+      </article>
+    </div>
+    <div class="notice reveal" style="margin-top:40px;text-align:center;background:#fff;border:1.5px solid rgba(214,50,42,0.3);padding:22px;border-radius:14px;font-size:1.05rem;color:var(--cream-ink);">
+      A Casa Bracciola foi pensada para ajudar sua operação a simplificar o pré-preparo, com um produto padronizado e pronto para a etapa de finalização.
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 3, PRODUTO -->
+<section class="sec-cream" id="produto" aria-labelledby="produto-title">
+  <div class="wrap split">
+    <div class="prod-media-grid reveal">
+      <div class="prod-img-box prod-img-main">
+        <img src="foto2.jpeg"
+             alt="Bracciola embalada a vácuo no molho, pronta para estoque"
+             class="produto-img"
+             loading="lazy"
+             style="width:100%; object-fit:cover; object-position:center;"
+             onerror="this.classList.add('img-fallback')">
+        <p class="muted-txt" style="font-size:0.85rem;margin-top:10px;padding:0 4px;">Como o produto chega ao seu restaurante: embalado a vácuo, identificado e pronto para estoque.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow-pill">PRODUTO</span>
+      <h2 id="produto-title" style="font-size:clamp(1.9rem,4vw,2.6rem);margin-top:14px;color:var(--cream-ink);">Bracciola preparada para a rotina profissional da sua cozinha.</h2>
+      <p class="muted-txt" style="margin-top:12px;font-size:1.1rem;font-weight:600;color:var(--cream-ink);">Qualidade, padronização e praticidade em um produto desenvolvido para atender operações gastronômicas.</p>
+      <p class="muted-txt" style="margin-top:12px;">A Casa Bracciola fornece bracciolas montadas, com composição e padrão definidos, para que seu restaurante tenha mais praticidade no pré-preparo e autonomia na finalização do prato.</p>
+      <ul class="spec-list">
+        <li><span class="spec-bullet" aria-hidden="true"></span> Corte selecionado</li>
+        <li><span class="spec-bullet" aria-hidden="true"></span> Recheio padronizado</li>
+        <li><span class="spec-bullet" aria-hidden="true"></span> Sem palitos ou prendedores: as peças são montadas e fechadas sem espeto, sem risco de palito no prato do cliente</li>
+        <li><span class="spec-bullet" aria-hidden="true"></span> Padronização de tamanho e peso, conforme especificações acordadas</li>
+        <li><span class="spec-bullet" aria-hidden="true"></span> Opções de conservação e fornecimento, conforme disponibilidade</li>
+        <li><span class="spec-bullet" aria-hidden="true"></span> Orientações para conservação e preparo</li>
+      </ul>
+      <div class="product-callout">
+        Você recebe a bracciola montada. Sua equipe finaliza no molho da casa e serve conforme o padrão do restaurante.
+        <br><br>Todas as peças são sem palito, o que evita surpresa no prato e facilita o porcionamento na cozinha.
+      </div>
+      <div style="margin-top:26px;">
+        <a class="btn-grad" href="#" data-wa-default>AGENDAR MINHA DEGUSTAÇÃO</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 4, COMO FUNCIONA -->
+<section class="sec-dark" id="como-funciona" aria-labelledby="como-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-pill">COMO FUNCIONA</span>
+      <h2 id="como-title" style="max-width:100%;">Da degustação ao fornecimento, com um processo simples e transparente.</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-num" aria-hidden="true">1</div>
+        <h3>1. Conhecemos sua operação.</h3>
+        <p>Entendemos o tipo de restaurante, seu cardápio, volume de produção e necessidade de fornecimento.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-num" aria-hidden="true">2</div>
+        <h3>2. Você experimenta antes de comprar.</h3>
+        <p>Agendamos uma degustação para que você avalie o sabor, a qualidade, o tamanho e a aplicação do produto na sua cozinha.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-num" aria-hidden="true">3</div>
+        <h3>3. Começamos com um pedido piloto.</h3>
+        <p>Definimos uma quantidade inicial de acordo com a necessidade da sua operação, permitindo que você avalie o produto no dia a dia.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-num" aria-hidden="true">4</div>
+        <h3>4. Organizamos seu fornecimento.</h3>
+        <p>Após a aprovação, alinhamos volumes, frequência e condições de entrega para atender à rotina do seu estabelecimento.</p>
+      </article>
+    </div>
+    <div class="how-cta reveal">
+      <p>Você conhece, experimenta, avalia e decide.</p>
+      <a class="btn-grad" href="#" data-wa-default>AGENDAR MINHA DEGUSTAÇÃO</a>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 5, PARA QUEM FORNECEMOS -->
+<section class="sec-dark" id="para-quem" aria-labelledby="para-quem-title" style="background:var(--wine-2);border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-pill">PARA QUEM FORNECEMOS</span>
+      <h2 id="para-quem-title">Uma solução pensada para diferentes operações gastronômicas.</h2>
+      <p class="muted-txt">A bracciola pode integrar diferentes modelos de cozinha profissional, respeitando a dinâmica, o volume e as necessidades de cada estabelecimento.</p>
+    </div>
+    <div class="clients-grid">
+      <article class="client-card reveal">
+        <h3>Restaurantes italianos</h3>
+        <p>Tradição e consistência em cada prato servido, mantendo a receita clássica no cardápio sem sobrecarregar a produção diária da equipe.</p>
+      </article>
+      <article class="client-card reveal">
+        <h3>Restaurantes tradicionais</h3>
+        <p>Agilidade no serviço executivo ou no prato do dia, com porções padronizadas e tempo de preparo reduzido na linha de montagem.</p>
+      </article>
+      <article class="client-card reveal">
+        <h3>Buffets e eventos</h3>
+        <p>Segurança para atender grandes volumes com uniformidade entre as peças servidas, facilitando o cálculo de porções e o serviço em escala.</p>
+      </article>
+      <article class="client-card reveal">
+        <h3>Hotéis</h3>
+        <p>Atendimento estável para diferentes turnos de refeição e room service, com controle de estoque simplificado e padronização contínua.</p>
+      </article>
+      <article class="client-card reveal">
+        <h3>Rotisserias</h3>
+        <p>Praticidade para abastecer balcões e vitrines de pratos prontos, com produto montado e pronto para a finalização no molho da casa.</p>
+      </article>
+      <article class="client-card reveal">
+        <h3>Cozinhas profissionais</h3>
+        <p>Eficiência de processos e otimização de mão de obra em operações corporativas, dark kitchens e estabelecimentos com alto giro.</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEÇÃO 6, BENEFÍCIOS COMERCIAIS -->
+<section class="sec-cream" id="beneficios" aria-labelledby="beneficios-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-pill">BENEFÍCIOS COMERCIAIS</span>
+      <h2 id="beneficios-title">Mais praticidade na produção. Mais organização na operação.</h2>
+    </div>
+    <div class="benefits-grid reveal">
+      <div class="benefit-item">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <h3>Redução das etapas de pré-preparo</h3>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <h3>Maior praticidade para a equipe</h3>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <h3>Padronização do produto</h3>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <h3>Facilidade no planejamento de produção</h3>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <h3>Possibilidade de organizar o fornecimento</h3>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+        </div>
+        <div>
+          <h3>Mais atenção à finalização e ao atendimento</h3>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;" class="reveal">
+      <a class="btn-grad" href="#" data-wa-default>AGENDAR MINHA DEGUSTAÇÃO</a>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 7, PERGUNTAS FREQUENTES -->
+<section class="sec-dark" id="duvidas" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-pill">PERGUNTAS FREQUENTES</span>
+      <h2 id="faq-title">Perguntas frequentes</h2>
+      <p class="muted-txt">Respostas objetivas sobre o fornecimento, a degustação e o funcionamento do produto.</p>
+    </div>
+    <div class="faq-wrap reveal" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="true" aria-controls="faq-1" id="faq-b1">
+          <span>Como funciona a degustação?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-b1">
+          <div class="faq-a-inner">
+            A degustação é agendada para que sua equipe possa avaliar o produto diretamente no ambiente do seu estabelecimento. Você testa o corte, o recheio, o tamanho e a finalização no molho da casa antes de qualquer decisão de compra.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-sp" id="faq-bsp">
+          <span>As bracciolas vêm presas com palito?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-sp" role="region" aria-labelledby="faq-bsp">
+          <div class="faq-a-inner">
+            Não. Nossas bracciolas são montadas e fechadas sem palito e sem prendedor. Isso elimina o risco de o cliente encontrar um palito no prato e facilita o porcionamento e a montagem do prato pela sua equipe.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-2" id="faq-b2">
+          <span>A Casa Bracciola atende restaurantes e empresas?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-b2">
+          <div class="faq-a-inner">
+            Sim, o atendimento é exclusivamente B2B, voltado a restaurantes, buffets, hotéis, rotisserias e cozinhas profissionais. O produto é dimensionado para o pré-preparo de operações gastronômicas.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-3" id="faq-b3">
+          <span>Como funciona o pedido inicial?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-b3">
+          <div class="faq-a-inner">
+            Trabalhamos com um pedido piloto dimensionado de acordo com a rotina e o fluxo da sua cozinha. Isso permite validar a receptividade dos clientes e a praticidade da equipe no dia a dia da operação.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-4" id="faq-b4">
+          <span>Existe quantidade mínima de pedido?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-4" role="region" aria-labelledby="faq-b4">
+          <div class="faq-a-inner">
+            As condições são definidas conforme o volume e a necessidade de cada operação, e a equipe comercial detalha no atendimento. Entre em contato pelo WhatsApp para avaliarmos a demanda do seu estabelecimento.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-5" id="faq-b5">
+          <span>Como funciona o fornecimento?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-5" role="region" aria-labelledby="faq-b5">
+          <div class="faq-a-inner">
+            Após a aprovação na degustação e no pedido piloto, organizamos um calendário de fornecimento recorrente alinhado ao consumo da sua casa, garantindo previsibilidade e reposição pontual.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-6" id="faq-b6">
+          <span>A bracciola é entregue congelada ou resfriada?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-6" role="region" aria-labelledby="faq-b6">
+          <div class="faq-a-inner">
+            As opções de conservação e fornecimento são alinhadas conforme a disponibilidade e a dinâmica de recebimento do seu restaurante, respeitando a estrutura do seu estoque.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-7" id="faq-b7">
+          <span>Como funciona a conservação do produto?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-7" role="region" aria-labelledby="faq-b7">
+          <div class="faq-a-inner">
+            O produto é entregue com orientações completas para conservação adequada e controle de validade, facilitando a organização do estoque e o manuseio seguro pelos cozinheiros.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-8" id="faq-b8">
+          <span>Como a bracciola é preparada na cozinha?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-8" role="region" aria-labelledby="faq-b8">
+          <div class="faq-a-inner">
+            A peça chega montada e recheada. Sua equipe realiza a finalização diretamente no molho da casa, mantendo a assinatura gastronômica, os temperos e o padrão de serviço do restaurante.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-9" id="faq-b9">
+          <span>Como solicitar orçamento?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-9" role="region" aria-labelledby="faq-b9">
+          <div class="faq-a-inner">
+            Basta preencher o formulário no site ou clicar em agendar degustação para falar diretamente com nosso atendimento pelo WhatsApp. Levantamos as necessidades do seu estabelecimento e apresentamos as opções.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-10" id="faq-b10">
+          <span>Como entrar em contato?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-10" role="region" aria-labelledby="faq-b10">
+          <div class="faq-a-inner">
+            Você pode entrar em contato direto pelo WhatsApp (11) 98949-2577, pelo e-mail aiglonviviani@gmail.com ou pelo formulário de contato desta página. Nossa equipe atende São Paulo e região.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 8, CTA FINAL -->
+<section class="cta-final-sec" aria-labelledby="cta-final-title">
+
+  <div class="wrap cta-final-content reveal">
+    <h2 id="cta-final-title">Experimente a praticidade que sua cozinha pode ter.</h2>
+    <p>Conheça a Casa Bracciola, experimente nosso produto e descubra como simplificar o pré-preparo da sua operação gastronômica.</p>
+    <div style="margin-top:32px;">
+      <a class="btn-grad" href="#" data-wa-default style="padding:18px 36px;font-size:1.1rem;">AGENDAR MINHA DEGUSTAÇÃO</a>
+    </div>
+    <p class="cta-final-sub">Entre em contato com nossa equipe e conheça as condições de fornecimento.</p>
+  </div>
+</section>
+
+<!-- SEÇÃO DE CONTATO E FORMULÁRIO -->
+<section class="contact-section" id="contato" aria-labelledby="contato-title">
+  <div class="wrap contact-grid">
+    <div class="form-card reveal">
+      <span class="eyebrow-pill">AGENDAR DEGUSTAÇÃO</span>
+      <h2 id="contato-title" style="margin-top:14px;color:#fff;">Solicite sua degustação</h2>
+      <p>Preencha os dados abaixo para receber as informações e organizar a degustação no seu estabelecimento.</p>
+      <form id="leadForm" novalidate style="margin-top:8px;">
+        <div class="form-grid">
+          <div class="field" id="f-nome">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required aria-describedby="e-nome">
+            <span class="error-msg" id="e-nome">Informe o seu nome.</span>
+          </div>
+          <div class="field" id="f-restaurante">
+            <label for="restaurante">Restaurante</label>
+            <input id="restaurante" name="restaurante" type="text" placeholder="Nome do seu estabelecimento" required aria-describedby="e-rest">
+            <span class="error-msg" id="e-rest">Informe o nome do estabelecimento.</span>
+          </div>
+          <div class="field" id="f-cidade">
+            <label for="cidade">Cidade</label>
+            <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Ex., São Paulo" required aria-describedby="e-cidade">
+            <span class="error-msg" id="e-cidade">Informe a cidade.</span>
+          </div>
+          <div class="field" id="f-whats">
+            <label for="whats">WhatsApp</label>
+            <input id="whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98949-2577" required aria-describedby="e-whats">
+            <span class="error-msg" id="e-whats">Informe o WhatsApp com DDD.</span>
+          </div>
+          <div class="field full" id="f-email">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="contato@restaurante.com.br" required aria-describedby="e-email">
+            <span class="error-msg" id="e-email">Informe um e-mail válido.</span>
+          </div>
+          <div class="field full" id="f-tipo">
+            <label for="tipo">Tipo de operação</label>
+            <select id="tipo" name="tipo" required aria-describedby="e-tipo">
+              <option value="">Selecione a categoria</option>
+              <option value="Restaurantes italianos">Restaurantes italianos</option>
+              <option value="Restaurantes tradicionais">Restaurantes tradicionais</option>
+              <option value="Buffets e eventos">Buffets e eventos</option>
+              <option value="Hotéis">Hotéis</option>
+              <option value="Rotisserias">Rotisserias</option>
+              <option value="Cozinhas profissionais">Cozinhas profissionais</option>
+            </select>
+            <span class="error-msg" id="e-tipo">Selecione o tipo de operação.</span>
+          </div>
+          <div class="field full" id="f-msg">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Conte sobre sua operação, volume estimado ou preferência de atendimento." required aria-describedby="e-msg"></textarea>
+            <span class="error-msg" id="e-msg">Escreva uma mensagem sobre a sua operação.</span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-grad">Enviar solicitação pelo WhatsApp</button>
+          <button type="button" class="btn-ghost" id="btnResetForm" style="padding:12px 18px;">Limpar</button>
+        </div>
+        <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+          Solicitação estruturada com sucesso. A janela do WhatsApp foi aberta para você concluir o envio da mensagem.
+        </div>
+      </form>
+    </div>
+    <aside class="side-card reveal" aria-label="Canais diretos de atendimento">
+      <h3 style="color:#fff;">Canais de atendimento</h3>
+      <p>Você experimenta antes de comprar. Agendamos uma degustação para que você avalie o produto diretamente na rotina da sua cozinha.</p>
+      <ul class="side-list">
+        <li>
+          <div class="icon-tile" style="margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><small>WhatsApp comercial</small><span class="val" id="sideWa">(11) 98949-2577</span></div>
+        </li>
+        <li>
+          <div class="icon-tile" style="margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><small>E-mail oficial</small><span class="val" id="sideMail">aiglonviviani@gmail.com</span></div>
+        </li>
+        <li>
+          <div class="icon-tile" style="margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div><small>Região de atendimento</small><span class="val" id="sideCidade">São Paulo e região</span></div>
+        </li>
+      </ul>
+      <div class="side-cta">
+        <a class="btn-grad" href="#" data-wa-default>AGENDAR MINHA DEGUSTAÇÃO</a>
+        <p>Atendimento comercial dedicado a cozinhas e operações gastronômicas.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="grad-divider" aria-hidden="true"></div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo" aria-label="Voltar ao início"><span class="logo-mark" aria-hidden="true">CB</span><span class="brand-name" data-brand>Casa Bracciola</span></a>
+        <p style="margin-top:14px;max-width:340px;">Fornecimento de bracciola montada e padronizada para restaurantes, buffets, hotéis, rotisserias e cozinhas profissionais.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#problemas">O problema</a></li>
+          <li><a href="#produto">Produto</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#para-quem">Para quem</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Operação</h4>
+        <ul>
+          <li>Bracciola pronta para o molho</li>
+          <li>Degustação técnica na sua cozinha</li>
+          <li>Pedido piloto e fornecimento regular</li>
+          <li>Atendimento B2B exclusivo</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="#" data-wa-default>WhatsApp comercial</a></li>
+          <li><a href="#" data-mail-link>aiglonviviani@gmail.com</a></li>
+          <li data-cidade>São Paulo e região</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="anoAtual">2025</span> <span data-brand>Casa Bracciola</span>. Todos os direitos reservados.</span>
+      <span>Imagens locais com suporte dinâmico a acervo fotográfico profissional gastronômico.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CTA FIXO: Botão flutuante de WhatsApp visível em todas as telas -->
+<a class="wa-float" href="#" data-wa-default aria-label="Agendar degustação pelo WhatsApp da Casa Bracciola">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c2.3.9 2.3.6 2.7.6a2.3 2.3 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Preenche dados da configuracao nos links
+  var waDefaultUrl = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(MENSAGEM_PADRAO);
+  document.querySelectorAll('[data-wa-default]').forEach(function (a) {
+    a.setAttribute('href', waDefaultUrl);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+  document.querySelectorAll('[data-mail-link]').forEach(function (a) {
+    a.setAttribute('href', 'mailto:' + EMAIL);
+    a.textContent = EMAIL;
+  });
+  document.querySelectorAll('[data-brand]').forEach(function (n) { n.textContent = MARCA; });
+  var brandEl = document.getElementById('brandName');
+  if (brandEl) brandEl.textContent = MARCA;
+
+  var waFormatted = WHATSAPP_NUMERO.replace(/^(\d{2})(\d{2})(\d{5})(\d{4})$/, '($2) $3-$4');
+  var sideWa = document.getElementById('sideWa');
+  if (sideWa) sideWa.textContent = waFormatted;
+  var sideMail = document.getElementById('sideMail');
+  if (sideMail) sideMail.textContent = EMAIL;
+  var sideCidade = document.getElementById('sideCidade');
+  if (sideCidade) sideCidade.textContent = CIDADE;
+  document.querySelectorAll('[data-cidade]').forEach(function (n) { n.textContent = CIDADE; });
+  var anoEl = document.getElementById('anoAtual');
+  if (anoEl) anoEl.textContent = new Date().getFullYear();
+
+  // Menu mobile funcional e acessivel
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('navLinks');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Animacao de entrada discreta ao rolar
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Acordeao acessivel de FAQ com navegacao por teclado
+  var firstFaqPanel = document.getElementById('faq-1');
+  if (firstFaqPanel) {
+    firstFaqPanel.style.maxHeight = firstFaqPanel.scrollHeight + 'px';
+  }
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('aria-controls');
+      var panel = document.getElementById(targetId);
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.style.maxHeight = open ? '0px' : panel.scrollHeight + 'px';
+    });
+  });
+
+  // Formulario funcional com validacao e integracao ao WhatsApp
+  var form = document.getElementById('leadForm');
+  var rules = {
+    nome: { id: 'f-nome', test: function (v) { return v.trim().length >= 2; } },
+    restaurante: { id: 'f-restaurante', test: function (v) { return v.trim().length >= 2; } },
+    cidade: { id: 'f-cidade', test: function (v) { return v.trim().length >= 2; } },
+    whats: { id: 'f-whats', test: function (v) { return v.replace(/\D/g, '').length >= 10; } },
+    email: { id: 'f-email', test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+    tipo: { id: 'f-tipo', test: function (v) { return v !== ''; } },
+    mensagem: { id: 'f-msg', test: function (v) { return v.trim().length >= 6; } }
+  };
+
+  function validateField(name) {
+    var input = form.elements[name];
+    var rule = rules[name];
+    var ok = rule.test(input.value);
+    document.getElementById(rule.id).classList.toggle('has-error', !ok);
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
+
+  Object.keys(rules).forEach(function (name) {
+    var el = form.elements[name];
+    if (el) {
+      el.addEventListener('blur', function () { validateField(name); });
+      el.addEventListener('input', function () {
+        if (document.getElementById(rules[name].id).classList.contains('has-error')) {
+          validateField(name);
+        }
+      });
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var allOk = true;
+    var firstBad = null;
+    Object.keys(rules).forEach(function (name) {
+      if (!validateField(name)) {
+        allOk = false;
+        if (!firstBad) firstBad = form.elements[name];
+      }
+    });
+
+    if (!allOk) {
+      skipUI.toast('Por favor, revise os campos obrigatórios destacados.', { type: 'error' });
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    var v = function (n) { return form.elements[n].value.trim(); };
+    var textoMensagem = 'Olá! Gostaria de agendar uma degustação da Casa Bracciola para o meu estabelecimento.\n\n' +
+      'Nome: ' + v('nome') + '\n' +
+      'Estabelecimento: ' + v('restaurante') + '\n' +
+      'Cidade: ' + v('cidade') + '\n' +
+      'Tipo de operação: ' + v('tipo') + '\n' +
+      'WhatsApp: ' + v('whats') + '\n' +
+      'E-mail: ' + v('email') + '\n\n' +
+      'Mensagem: ' + v('mensagem');
+
+    var waUrl = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(textoMensagem);
+    window.open(waUrl, '_blank', 'noopener');
+
+    var successEl = document.getElementById('formSuccess');
+    if (successEl) successEl.classList.add('show');
+    skipUI.toast('Solicitação preparada com sucesso no WhatsApp.', { type: 'success', title: 'Atendimento' });
+  });
+
+  var resetBtn = document.getElementById('btnResetForm');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      form.reset();
+      Object.keys(rules).forEach(function (name) {
+        document.getElementById(rules[name].id).classList.remove('has-error');
+      });
+      var successEl = document.getElementById('formSuccess');
+      if (successEl) successEl.classList.remove('show');
+      skipUI.toast('Formulário limpo com sucesso.');
+    });
+  }
+});
+</script>
 </body>
 </html>
